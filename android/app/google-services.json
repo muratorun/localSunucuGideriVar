@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "816792878078",
+    "project_id": "giderivarlocalserver",
+    "storage_bucket": "giderivarlocalserver.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:816792878078:android:24b9137eb5c2a0cc165eaf",
+        "android_client_info": {
+          "package_name": "com.moat.giderivar"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCPJEpmhrWj2CuZBCSS3tYW3AKsyCO3YDk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
