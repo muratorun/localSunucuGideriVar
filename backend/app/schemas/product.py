@@ -41,3 +41,8 @@ class ProductResponse(ProductBase):
 
     class Config:
         from_attributes = True
+
+
+class ProductFeedResponse(BaseModel):
+    products: list[ProductResponse]
+    total_count: int

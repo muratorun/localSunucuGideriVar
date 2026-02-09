@@ -31,11 +31,11 @@ class DefaultFirebaseOptions {
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'YOUR_ANDROID_API_KEY',
-    appId: 'YOUR_ANDROID_APP_ID',
-    messagingSenderId: 'YOUR_MESSAGING_SENDER_ID',
-    projectId: 'YOUR_PROJECT_ID',
-    storageBucket: 'YOUR_PROJECT_ID.appspot.com',
+    apiKey: 'AIzaSyCPJEpmhrWj2CuZBCSS3tYW3AKsyCO3YDk',
+    appId: '1:816792878078:android:24b9137eb5c2a0cc165eaf',
+    messagingSenderId: '816792878078',
+    projectId: 'giderivarlocalserver',
+    storageBucket: 'giderivarlocalserver.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(

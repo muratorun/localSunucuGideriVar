@@ -1,3 +1,13 @@
+double _parsePrice(dynamic value) {
+  if (value is num) {
+    return value.toDouble();
+  }
+  if (value is String) {
+    return double.tryParse(value) ?? 0.0;
+  }
+  return 0.0;
+}
+
 class ProductImage {
   ProductImage({
     required this.id,
@@ -76,10 +86,7 @@ class ProductModel {
       category:
           json['category']
               as String,
-      price:
-          (json['price']
-                  as num)
-              .toDouble(),
+      price: _parsePrice(json['price']),
       location:
           json['location']
               as String,

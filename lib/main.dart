@@ -17,9 +17,22 @@ Future<
 >
 main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+
+  try {
+    // Firebase'i başlat (eğer başlatılmamışsa)
+    if (Firebase.apps.isEmpty) {
+      await Firebase.initializeApp(
+        options: DefaultFirebaseOptions.currentPlatform,
+      );
+    }
+  } catch (
+    e
+  ) {
+    debugPrint(
+      'Firebase initialization error: $e',
+    );
+  }
+
   await AdsService.instance.initialize();
   runApp(
     const GideriVarApp(),

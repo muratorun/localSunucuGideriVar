@@ -33,7 +33,7 @@ class NotificationsScreen
       separatorBuilder:
           (
             _,
-            __,
+            _,
           ) => const SizedBox(
             height: 12,
           ),

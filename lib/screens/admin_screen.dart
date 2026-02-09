@@ -108,7 +108,7 @@ class _AdminScreenState
         separatorBuilder:
             (
               _,
-              __,
+              _,
             ) => const Divider(
               height: 1,
             ),

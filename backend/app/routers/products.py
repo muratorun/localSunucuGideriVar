@@ -10,7 +10,7 @@ from app.db.deps import get_db
 from app.models.product import Product
 from app.models.product_image import ProductImage
 from app.models.user import User
-from app.schemas.product import ProductCreate, ProductResponse, ProductUpdate
+from app.schemas.product import ProductCreate, ProductResponse, ProductUpdate, ProductFeedResponse
 from app.services.minio_client import minio_client
 from app.services.redis_cache import redis_cache
 
@@ -41,6 +41,28 @@ def list_products(
     response = [ProductResponse.model_validate(product) for product in products]
     redis_cache.set(cache_key, [item.model_dump() for item in response], settings.product_cache_ttl_seconds)
     return response
+
+
+@router.get("/feed", response_model=ProductFeedResponse)
+def get_product_feed(
+    limit: int = 20,
+    offset: int = 0,
+    db: Session = Depends(get_db),
+):
+    """Get paginated product feed"""
+    if limit < 1:
+        limit = 1
+    if offset < 0:
+        offset = 0
+    
+    query = db.query(Product).order_by(Product.created_at.desc())
+    total_count = query.count()
+    products = query.offset(offset).limit(limit).all()
+    
+    return ProductFeedResponse(
+        products=[ProductResponse.model_validate(p) for p in products],
+        total_count=total_count
+    )
 
 
 @router.get("/{product_id}", response_model=ProductResponse)
